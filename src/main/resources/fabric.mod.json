@@ -1,0 +1,24 @@
+{
+	"schemaVersion": 1,
+	"id": "chatmacros",
+	"version": "${version}",
+	"name": "Chat Macros",
+	"description": "Hotkey GUI for chat messages and commands with per-macro cooldowns, auto-post, color code preview, and a draggable HUD.",
+	"authors": [
+		"melonengolemm"
+	],
+	"license": "CC0-1.0",
+	"icon": "assets/chatmacros/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"de.melonengolemm.chatmacros.ChatMacrosClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
