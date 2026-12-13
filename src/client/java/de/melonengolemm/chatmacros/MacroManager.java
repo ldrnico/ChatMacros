@@ -4,7 +4,10 @@ import de.melonengolemm.chatmacros.MacroConfig.Macro;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ConfirmScreen;
+import net.minecraft.client.gui.screens.DisconnectedScreen;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -153,9 +156,13 @@ public final class MacroManager {
 			}
 		}
 
-		// Autopost pro Makro
+		// Autopost pro Makro: beim Unterserver-Wechsel nur pausieren, erst im Hauptmenü/Serverliste stoppen
 		if (mc.player == null || mc.getConnection() == null) {
-			onDisconnect();
+			Screen screen = mc.gui.screen();
+			if (screen instanceof TitleScreen || screen instanceof JoinMultiplayerScreen
+					|| screen instanceof DisconnectedScreen) {
+				onDisconnect();
+			}
 			return;
 		}
 		if (now - lastAutoSend < AUTO_MIN_GAP_MS) {

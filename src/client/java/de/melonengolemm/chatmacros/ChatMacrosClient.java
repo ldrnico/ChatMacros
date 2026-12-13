@@ -4,7 +4,6 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
@@ -40,8 +39,6 @@ public class ChatMacrosClient implements ClientModInitializer {
 			}
 			MacroManager.tick(client);
 		});
-
-		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> MacroManager.onDisconnect());
 
 		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(MOD_ID, "overlay"),
 				(graphics, deltaTracker) -> MacroOverlay.render(graphics));
