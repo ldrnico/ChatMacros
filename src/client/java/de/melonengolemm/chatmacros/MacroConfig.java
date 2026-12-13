@@ -153,8 +153,6 @@ public final class MacroConfig {
 	public static void load() {
 		if (!Files.exists(FILE)) {
 			data = new Data();
-			data.macros.add(new Macro("Hallo", "Hallo zusammen!"));
-			data.macros.add(new Macro("Spawn", "/spawn"));
 			save();
 			return;
 		}
