@@ -29,7 +29,7 @@ Cooldowns and auto-post intervals accept:
 
 ## Installation
 
-1. Install **Fabric Loader** (`>= 0.20.1`) and **Fabric API** for Minecraft **26.3** (Java 25+).
+1. Install **Fabric Loader** (`>= 0.19.0`) and **Fabric API** for Minecraft **26.3** (Java 25+).
 2. Drop `chatmacros-<version>.jar` into your `mods` folder.
 3. Configuration is stored in `config/chatmacros.json`.
 
