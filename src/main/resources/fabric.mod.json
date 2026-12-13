@@ -7,7 +7,7 @@
 	"authors": [
 		"melonengolemm"
 	],
-	"license": "MIT",
+	"license": "ARR",
 	"icon": "assets/chatmacros/icon.png",
 	"environment": "client",
 	"entrypoints": {
